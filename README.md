@@ -2,7 +2,10 @@
 
 <!-- mcp-name: io.github.novasolver/novasolver-studio -->
 
-**Free, local engineering simulation that your AI assistant can drive — and every answer is checked.**
+**Run local engineering simulations with an AI assistant and compare results with theory.**
+
+[Check your first beam with Claude Code, Codex or Qwen Code](docs/QUICKSTART.en.md)
+
 Structural FEM, heat and CFD (CalculiX, OpenFOAM® and a built-in quadratic-tet solver) on your own PC, with an MCP
 server so Claude or any MCP client can import your STEP/STL, set the loads, run, refine the mesh and verify the result.
 

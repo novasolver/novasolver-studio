@@ -1,6 +1,9 @@
 # NovaSolver Studio
 
-**可交给 AI 助手操作的免费本地仿真软件，每个结果都经过理论解和网格收束检验。**
+**在本机运行结构、传热和流体仿真，用 AI 比较计算结果与理论值。**
+
+[用 Claude Code、Codex 或 Qwen Code 复核悬臂梁](docs/QUICKSTART.zh-CN.md)
+
 在您自己的电脑上求解结构（FEM）、传热和流动（CFD），使用 CalculiX、OpenFOAM® 和内置二次四面体求解器。
 支持 MCP，Claude 等 AI 可以完成读取 STEP/STL、设置载荷、计算、加密网格到验证的全过程。
 
