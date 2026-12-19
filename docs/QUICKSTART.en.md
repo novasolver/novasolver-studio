@@ -1,6 +1,6 @@
 # Check your first AI simulation against beam theory
 
-[简体中文](QUICKSTART.zh-CN.md) · [Try the browser demo](https://novasolver.jp/studio/demo/?lang=en)
+[日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Try the browser demo](https://novasolver.jp/studio/demo/?lang=en)
 
 Start with a built-in cantilever. Compare the simulated tip displacement with a hand calculation without uploading a CAD file. The solver runs locally. Results and images included in chat reach your AI provider.
 
@@ -42,3 +42,14 @@ qwen mcp list
 If you only see a tool list, look for a new case and run ID to confirm execution. Check units, load direction and mesh refinement before drawing conclusions. A preview cannot establish design safety.
 
 [Privacy](PRIVACY.md) · [Desktop downloads](https://github.com/novasolver/novasolver-studio/releases/latest)
+
+## Check the three loads and sections in the [README](../README.md)
+
+Use the force F in N and section height h in mm. For the first case, 1000 N and 20 mm give a theoretical tip deflection d of 0.9831 mm. The signed difference is 100 × (FEM / d − 1), calculated before rounding. Results can vary with the mesh and solver.
+
+```text
+L = 200 mm    b = 20 mm    E = 205000 N/mm²    nu = 0.30
+G = E / (2 * (1 + nu))     k = 10 * (1 + nu) / (12 + 11 * nu)
+A = b * h                 I = b * h³ / 12
+d = F * L³ / (3 * E * I) + F * L / (k * G * A)
+```

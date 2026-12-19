@@ -1,33 +1,62 @@
 # NovaSolver Studio
 
-**在本机运行结构、传热和流体仿真，用 AI 比较计算结果与理论值。**
+**让 AI 比较设计方案，也让它说明哪些结论还缺少证据。**
 
-[用 Claude Code、Codex 或 Qwen Code 复核悬臂梁](docs/QUICKSTART.zh-CN.md)
-
-在您自己的电脑上求解结构（FEM）、传热和流动（CFD），使用 CalculiX、OpenFOAM® 和内置二次四面体求解器。
-支持 MCP，Claude 等 AI 可以完成读取 STEP/STL、设置载荷、计算、加密网格到验证的全过程。
+在本机免费进行结构、传热和流体仿真。NovaSolver Studio 是开源软件，可独立使用，也可通过 MCP 连接 AI 助手。
 
 [English](README.md) · [日本語](README.ja.md) ·
 **[在浏览器中试用（无需安装）](https://novasolver.jp/studio/demo/?lang=zh)** ·
 [下载 Windows / Linux 版](https://github.com/novasolver/novasolver-studio/releases/latest) ·
 [novasolver.jp/zh/studio](https://novasolver.jp/zh/studio/)（GitHub 访问不稳定时，安装包也可从该页面下载）
 
+[**连接 Claude Code、Codex 或 Qwen Code**](docs/QUICKSTART.zh-CN.md)
+
+## 演示｜AI 如何比较三种支架方案
+
+[观看 40 秒视频](https://novasolver.jp/studio/video/novasolver-studio-design-loop-zh.mp4)　AI 在 SolidCraft 中建模，用 Studio 分析了三种方案。由于均未通过网格收敛检查，AI 暂未判定任何方案合格。
+
+[![AI 在 SolidCraft 中建模支架并在 Studio 中分析，因网格检查未通过而没有判定为合格](assets/readme/design-loop.gif)](https://novasolver.jp/studio/video/novasolver-studio-design-loop-zh.mp4)
+
+## 动手试试｜载荷翻倍后，加高梁能让挠度恢复原值吗？
+
+**接近原值。** 载荷翻倍时，自由端挠度也翻倍。将截面高度增加 5 mm 后，挠度与初始值的差异缩小到 3% 以内。
+
+| 载荷 (N) | 高度 (mm) | FEM (mm) | 理论值 (mm) | 相对偏差 |
+|---:|---:|---:|---:|---:|
+| 1000 | 20 | 0.9755 | 0.9831 | -0.77% |
+| 2000 | 20 | 1.9511 | 1.9661 | -0.77% |
+| 2000 | 25 | 1.0031 | 1.0110 | -0.77% |
+
+通过 MCP 运行 Studio 0.8.0 内置线性有限元求解器得到的预览结果。钢制悬臂梁长 200 mm、宽 20 mm，参考值来自铁木辛柯梁理论。本例未检查网格收敛性及设计安全性。
+
+<details>
+<summary>展开并复制给 AI 的提示词</summary>
+
+[**连接 Claude Code、Codex 或 Qwen Code**](docs/QUICKSTART.zh-CN.md)
+
+```text
+用默认模板新建钢制悬臂梁，固定 x0 面，长度 200 mm，宽度 20 mm。
+在 x1 面施加向下（−Z）的总力。
+分别建立三个算例，（载荷，截面高度）为（1000 N，20 mm）、（2000 N，20 mm）、（2000 N，25 mm）。
+先验证每个算例的输入，再运行预览。
+用 mm 对比自由端挠度和理论值，列出带正负号的百分比偏差，并说明哪些检查尚未完成。
+保留已有算例不变。
+```
+
+</details>
+
+## 演示｜加密齿轮网格并对照手算结果
+
 ![AI 设置齿轮轮齿算例、求解、三次加密网格并与手算比较](assets/readme/studio-demo.gif)
 
-*对 AI 说一句话 → Studio 设置并求解 → 三次加密网格确认收敛（GCI 1.5%）→ 与手算比较。真实的软件，真实的数值。*
-
-![AI 在 SolidCraft 中建模支架并在 Studio 中分析，因网格检查未通过而没有判定为合格](assets/readme/design-loop.gif)
-
-*只凭一条指令，AI 在 SolidCraft 中建模支架，并在 Studio 中分析了三个方案。由于网格检查未通过，它没有把任何方案判定为合格。[40 秒视频（中文）](https://novasolver.jp/studio/video/novasolver-studio-design-loop-zh.mp4)*
+*AI 对轮齿进行仿真，加密网格并与手算结果对比。GCI 1.5% 仅表示此例的网格敏感性。*
 
 ## 特点
 
-- **“算出来”不等于“算对了”。** 每个结果分别给出“已运行 → 已收敛 → 网格收敛”三项判定。网格收敛将网格分三级加密，
-  用 GCI（Roache）说明结果不依赖网格；自带例题还与解析解或文献值对比。这些都不检查边界条件和设计是否安全，因此 AI 被要求如实说明检查了什么，并转达超过屈服、尖角应力奇异等警告。
-- **模型不出本机。** 无账户、无上传、无遥测。仅有可选的更新检查和示例下载，离线模式下也会停止；若其他代码开始联网，公开测试会失败。
-  与云端 AI 处理机密零件时，可用 **“仅数值模式”**，连零件图片也不交给 AI。→ [docs/PRIVACY.md](docs/PRIVACY.md)
+- 用三级网格和 GCI 估计结果对网格尺寸的敏感性。内置示例还可与解析解或文献值对照。载荷、约束和设计安全性需另行检查。
+- **在本机求解。** 使用云端 AI 时，对话和工具返回的信息会发送给 AI 服务商。仅数值模式可排除图片。 [docs/PRIVACY.md](docs/PRIVACY.md)
 - **免费使用正规求解器。** 结构和传热用 CalculiX，流动和水冷用 OpenFOAM®，内置 FEM 数秒出结果。界面支持中文、日文、英文。
-- **30 个类型化的 MCP 工具，不执行 shell。** AI 只填写算例表，求解器输入由 Studio 生成；AI 的修改实时显示在界面中，可以撤销。
+- **37 个类型化的 MCP 工具，不执行 shell。** AI 只填写算例表，求解器输入由 Studio 生成；AI 的修改实时显示在界面中，可以撤销。
 
 ## 验证示例
 

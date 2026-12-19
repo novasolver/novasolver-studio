@@ -1,6 +1,6 @@
 # 用 AI 复核一次悬臂梁仿真
 
-[English](QUICKSTART.en.md) · [浏览器演示（英文）](https://novasolver.jp/studio/demo/?lang=en)
+[日本語](QUICKSTART.ja.md) · [English](QUICKSTART.en.md) · [浏览器演示（英文）](https://novasolver.jp/studio/demo/?lang=en)
 
 无需上传 CAD 文件。使用内置悬臂梁模板，比较仿真结果和理论值。算例保存在本机。发送到聊天中的数值和图片会传给模型服务商。
 
@@ -42,3 +42,14 @@ qwen mcp list
 如果只看到工具列表，请确认返回了新的算例和运行编号。检查单位、载荷方向和网格细化结果。预览不能证明设计安全。
 
 [隐私说明](PRIVACY.md) · [下载桌面版](https://github.com/novasolver/novasolver-studio/releases/latest)
+
+## 复核 [README](../README.zh.md) 中的三个算例
+
+载荷 F 用 N，截面高度 h 用 mm。第一组为 1000 N 和 20 mm，理论挠度 d 为 0.9831 mm。相对偏差为 100 × (FEM / d − 1)，用舍入前的数据计算。求解器和网格会影响结果。
+
+```text
+L = 200 mm    b = 20 mm    E = 205000 N/mm²    nu = 0.30
+G = E / (2 * (1 + nu))     k = 10 * (1 + nu) / (12 + 11 * nu)
+A = b * h                 I = b * h³ / 12
+d = F * L³ / (3 * E * I) + F * L / (k * G * A)
+```

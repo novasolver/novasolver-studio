@@ -2,38 +2,62 @@
 
 <!-- mcp-name: io.github.novasolver/novasolver-studio -->
 
-**Run local engineering simulations with an AI assistant and compare results with theory.**
+**Give your AI a CAD model. Watch it test a design and explain when the evidence falls short.**
 
-[Check your first beam with Claude Code, Codex or Qwen Code](docs/QUICKSTART.en.md)
-
-Structural FEM, heat and CFD (CalculiX, OpenFOAM® and a built-in quadratic-tet solver) on your own PC, with an MCP
-server so Claude or any MCP client can import your STEP/STL, set the loads, run, refine the mesh and verify the result.
+Run structural, thermal and flow simulations locally with free, open-source solvers. Use Studio directly or connect an AI assistant over MCP.
 
 [日本語](https://github.com/novasolver/novasolver-studio/blob/main/README.ja.md) · [中文](https://github.com/novasolver/novasolver-studio/blob/main/README.zh.md) ·
 **[Try it in your browser (no install)](https://novasolver.jp/studio/demo/?lang=en)** ·
 [Download for Windows](https://github.com/novasolver/novasolver-studio/releases/latest) ·
 [novasolver.jp/studio](https://novasolver.jp/en/studio/)
 
+[**Connect Claude Code, Codex or Qwen Code**](docs/QUICKSTART.en.md)
+
+## Watch an AI test three bracket designs
+
+[Watch the 40-second demo](https://novasolver.jp/studio/video/novasolver-studio-design-loop-en.mp4) · The AI builds a bracket in SolidCraft and runs three variants in Studio. None passes the mesh check, so the assistant leaves the decision open.
+
+[![An AI designs a bracket in SolidCraft and analyses it in Studio, then refuses to call it a pass because the mesh check failed](https://raw.githubusercontent.com/novasolver/novasolver-studio/main/assets/readme/design-loop.gif)](https://novasolver.jp/studio/video/novasolver-studio-design-loop-en.mp4)
+
+## Try it yourself · What happens if you double the load and increase beam height?
+
+**Almost.** Doubling the load doubles the tip deflection. Increasing the section height by 5 mm brings it back to within 3% of the original deflection.
+
+| Load (N) | Height (mm) | FEM (mm) | Theory (mm) | Difference |
+|---:|---:|---:|---:|---:|
+| 1000 | 20 | 0.9755 | 0.9831 | -0.77% |
+| 2000 | 20 | 1.9511 | 1.9661 | -0.77% |
+| 2000 | 25 | 1.0031 | 1.0110 | -0.77% |
+
+Studio 0.8.0 · Built-in linear FEM previews run through MCP. Steel cantilever, 200 mm long and 20 mm wide. The comparison uses Timoshenko beam theory. Mesh convergence and design safety were not assessed.
+
+<details>
+<summary>Copy this prompt into a connected assistant</summary>
+
+[**Connect Claude Code, Codex or Qwen Code**](docs/QUICKSTART.en.md)
+
+```text
+Create a new steel cantilever from the default template.
+Keep the length at 200 mm, width at 20 mm and the fixed end at x0.
+Apply a total downward force (−Z) on x1.
+Run three separate previews for (force, height) = (1000 N, 20 mm), (2000 N, 20 mm), (2000 N, 25 mm).
+Validate each case first.
+Compare tip deflection in mm with theory, give the signed difference in percent and report any unchecked gates.
+Leave existing cases unchanged.
+```
+
+</details>
+
+## Watch the gear tooth mesh study
+
 ![An AI assistant sets up a gear tooth in Studio, solves it, refines the mesh three times and compares with a hand calculation](https://raw.githubusercontent.com/novasolver/novasolver-studio/main/assets/readme/studio-demo.gif)
 
-*One sentence to the AI → Studio sets up and solves the case → mesh refined three times (GCI 1.5 %) → compared
-with a hand calculation. Real app, real numbers.*
-
-![An AI designs a bracket in SolidCraft and analyses it in Studio, then refuses to call it a pass because the mesh check failed](https://raw.githubusercontent.com/novasolver/novasolver-studio/main/assets/readme/design-loop.gif)
-
-*From one prompt, an AI modelled a bracket in SolidCraft and analysed three versions in Studio. It stopped without calling any of them a pass, because the mesh check had failed. [40 s video](https://novasolver.jp/studio/video/novasolver-studio-design-loop-en.mp4).*
+*The assistant refines the mesh and compares the gear tooth result with a hand calculation. The reported GCI of 1.5% describes this example only.*
 
 ## Why Studio
 
-- **Ran ≠ right.** Every result carries three separate checks: **ran → converged → mesh convergence**. The third
-  refines the mesh in three steps and reports the GCI (Roache), so you know the answer does not depend on the mesh;
-  the built-in examples are also compared with closed-form or literature answers. None of this checks the boundary
-  conditions or the design, and the AI is told to say exactly what was checked. Warnings that matter (stress above
-  yield, a stress singularity at a sharp corner) are passed on, not hidden.
-- **Your models stay on your computer.** No account, no upload, no telemetry. The only network use is the optional
-  update check and example download (offline mode turns those off), and a public test fails if any other code starts
-  using the network. For confidential work with a cloud AI, **numbers-only mode** keeps even pictures of the part
-  away from the AI. See [docs/PRIVACY.md](https://github.com/novasolver/novasolver-studio/blob/main/docs/PRIVACY.md).
+- Three mesh levels help estimate sensitivity to mesh size using GCI. The built-in examples also compare results with analytical or published values. Check loads, supports and design limits separately.
+- **Local solver, optional AI.** The solver runs on your computer. A cloud assistant receives any data included in its chat or tool responses. Numbers-only mode omits images. [docs/PRIVACY.md](https://github.com/novasolver/novasolver-studio/blob/main/docs/PRIVACY.md)
 - **Real solvers, no licence fee.** CalculiX for structural/thermal, OpenFOAM® for flow and water cooling, a built-in
   tet10 FEM for answers in seconds. Japanese, English and Chinese UI.
 - **Typed MCP tools, no shell.** 37 tools (create/import, set conditions, mesh, run, convergence, verify, probe,
@@ -134,7 +158,7 @@ python -m venv .venv
 cd frontend && npm install && npm run build && cd ..
 cd backend
 set PYTHONPATH=%CD%
-..\.venv\Scripts\python -m novastudio serve        # open http://127.0.0.1:8765
+..\.venv\Scripts\python -m novastudio serve        # open http://localhost:8765
 ```
 
 Solvers are found automatically when installed (without them, the built-in preview solvers still work):
@@ -160,13 +184,13 @@ Client-specific setup guides / アプリ別の導入手順 / 客户端安装指�
 
 These are NovaSolver's setup guides, not claims of approval or listing in each provider's official directory.
 
-**With the downloaded zip:** point any MCP client at the exe.
+**With the downloaded zip:** replace the folder placeholder with the absolute path containing the executable. Use forward slashes in these JSON examples.
 
 ```json
 {
   "mcpServers": {
     "novasolver-studio": {
-      "command": "C:\\path\\to\\NovaSolverStudio\\NovaSolverStudio.exe",
+      "command": "<absolute-path-to-extracted-folder>/NovaSolverStudio.exe",
       "args": ["mcp"]
     }
   }
@@ -179,9 +203,9 @@ These are NovaSolver's setup guides, not claims of approval or listing in each p
 {
   "mcpServers": {
     "novasolver-studio": {
-      "command": "<studio>\\.venv\\Scripts\\python.exe",
+      "command": "<studio>/.venv/Scripts/python.exe",
       "args": ["-m", "novastudio", "mcp"],
-      "env": { "PYTHONPATH": "<studio>\\backend" }
+      "env": { "PYTHONPATH": "<studio>/backend" }
     }
   }
 }
