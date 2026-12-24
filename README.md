@@ -178,6 +178,7 @@ Client-specific setup guides / アプリ別の導入手順 / 客户端安装指�
 | Client | Guide | Verification scope |
 | --- | --- | --- |
 | Claude Code | [Plugin installation](https://github.com/novasolver/novasolver-studio/tree/main/plugins/novasolver-studio) | Windows: plugin installation and a model-driven cantilever solve checked |
+| Claude chat and Claude Code, skills only | [novasolver-fea](https://github.com/novasolver/novasolver-studio/tree/main/plugins/novasolver-fea): strength, fatigue, vibration and heat, no MCP server | Windows: skill selection and a vibration check checked. The chat workspace is not checked yet |
 | Gemini CLI | [Extension setup](https://github.com/novasolver/novasolver-studio/blob/main/docs/GEMINI_CLI.md) | Windows: isolated extension installation and MCP connection checked; no model-driven solve |
 | Codex | [Configuration and optional helper](https://github.com/novasolver/novasolver-studio/blob/main/docs/CODEX_MCP.md) | Windows: configuration handling and a model-driven cantilever solve checked |
 | Qwen Code | [中文・日本語・English guide](https://github.com/novasolver/novasolver-studio/blob/main/docs/QWEN_MCP.md) | Windows with DeepSeek Flash: a model-driven cantilever solve checked; Alibaba Qwen model not tested |

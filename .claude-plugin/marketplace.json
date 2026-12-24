@@ -9,6 +9,11 @@
       "name": "novasolver-studio",
       "source": "./plugins/novasolver-studio",
       "description": "Run local engineering simulations through NovaSolver Studio and report verification limits."
+    },
+    {
+      "name": "novasolver-fea",
+      "source": "./plugins/novasolver-fea",
+      "description": "Finite element analysis for CAD parts: strength, fatigue, vibration and heat. Skills only, no MCP server."
     }
   ],
   "description": "Local engineering simulation tools and workflows from NovaSolver."

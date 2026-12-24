@@ -1,0 +1,35 @@
+{
+  "name": "novasolver-fea",
+  "displayName": "NovaSolver Studio: FEA, fatigue, vibration and heat",
+  "version": "0.1.0",
+  "description": "Finite element analysis (FEA) for CAD parts: will it hold, how long does it last under repeated loads, does it resonate, how hot does it get. Works on STEP, IGES and STL files, including parts designed in a chat, and reports the mesh error with the answer. Runs the open-source NovaSolver Studio solver.",
+  "author": {
+    "name": "NovaSolver",
+    "email": "info@novasolver.jp"
+  },
+  "homepage": "https://novasolver.jp/en/studio/",
+  "documentationUrl": "https://github.com/novasolver/novasolver-studio/blob/main/plugins/novasolver-fea/README.md",
+  "supportUrl": "https://github.com/novasolver/novasolver-studio/issues",
+  "privacyPolicyUrl": "https://github.com/novasolver/novasolver-studio/blob/main/docs/PRIVACY.md",
+  "icon": "./assets/logo.png",
+  "repository": "https://github.com/novasolver/novasolver-studio",
+  "license": "GPL-3.0-or-later",
+  "keywords": [
+    "fea",
+    "finite element analysis",
+    "stress analysis",
+    "structural simulation",
+    "strength",
+    "fatigue",
+    "vibration",
+    "modal analysis",
+    "buckling",
+    "thermal",
+    "heat transfer",
+    "cae",
+    "cad",
+    "step",
+    "3d printing",
+    "mechanical engineering"
+  ]
+}
